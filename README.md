@@ -189,7 +189,7 @@ Or run with YAML config file after modify triton part in yml file.
 3. The second argument of deepstream-lpr-app should be 2(fakesink) for performance test.
 4. The trafficcamnet and LPD models are all INT8 models, the LPR model is FP16 model.
 5. There is a bug for Triton gprc mode: the first two character can't be recognized.
+6. For some yolo models, some layers of the models should use FP32 precision. This is a network characteristics that the accuracy drops rapidly when maximum layers are run in INT8 precision. Please refer the [layer-device-precision](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_plugin_gst-nvinfer.html) for more details.
 7. DeepStream 7.x/8.x: `libnvparsers` no longer ships with DeepStream, the LPR parser no longer links against it, so `make` builds `libnvdsinfer_custom_impl_lpr.so` without manual Makefile edits.
 8. The LPR parser looks for `dict.txt` in `$NVDS_LPR_DICT`, the working directory, then the directory of `libnvdsinfer_custom_impl_lpr.so` and its `../deepstream-lpr-app`. If it cannot find the dictionary it now prints the paths it tried to stderr instead of silently returning no plate text.
-6. For some yolo models, some layers of the models should use FP32 precision. This is a network characteristics that the accuracy drops rapidly when maximum layers are run in INT8 precision. Please refer the [layer-device-precision](https://docs.nvidia.com/metropolis/deepstream/dev-guide/text/DS_plugin_gst-nvinfer.html) for more details.
 
